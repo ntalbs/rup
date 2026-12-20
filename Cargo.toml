@@ -19,4 +19,4 @@ path = "src/main.rs"
 [dependencies]
 
 [dev-dependencies]
-p-test = "1.0.2"
+p-test = "1.0.3"
