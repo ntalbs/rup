@@ -1,5 +1,5 @@
-use std::{env, path::PathBuf};
 use crate::color::Color;
+use std::{env, path::PathBuf};
 
 pub(crate) const VERSION: &str = env!("CARGO_PKG_VERSION");
 const DEFAULT_PORT: u16 = 3000;
