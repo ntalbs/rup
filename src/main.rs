@@ -1,6 +1,7 @@
 mod cli;
 mod color;
 mod decode;
+mod encode;
 mod http;
 mod mime;
 
