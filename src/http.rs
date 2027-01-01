@@ -1,9 +1,10 @@
 use std::fs::{self, File};
 use std::io::{self, BufRead, BufReader, ErrorKind, Read, Write};
 use std::net::TcpStream;
-use std::path::{Path, PathBuf};
+use std::path::{MAIN_SEPARATOR, Path, PathBuf};
 
 use crate::decode::decode_percent;
+use crate::encode::encode_percent;
 use crate::mime::mime;
 
 /// Represents HTTP Request. Currently, only interested in `method` and `path`.
@@ -160,6 +161,14 @@ fn escape_html(input: &str) -> String {
     ret
 }
 
+/// Path separators are kept, so that links to nested files still work.
+fn to_href(path: &str) -> String {
+    path.split(MAIN_SEPARATOR)
+        .map(encode_percent)
+        .collect::<Vec<_>>()
+        .join("/")
+}
+
 pub(crate) fn show_dir(stream: &mut TcpStream, base: &str, path: &Path) -> io::Result<usize> {
     let mut buf: Vec<u8> = Vec::new();
     let path_display = match path.to_str() {
@@ -183,7 +192,7 @@ pub(crate) fn show_dir(stream: &mut TcpStream, base: &str, path: &Path) -> io::R
     for f in paths {
         let href = match f.strip_prefix(base) {
             Ok(href) => match href.to_str() {
-                Some(href) => escape_html(href),
+                Some(href) => to_href(href),
                 None => continue,
             },
             Err(_) => continue,
